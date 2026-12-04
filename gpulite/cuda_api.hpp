@@ -565,6 +565,54 @@ struct cudaPointerAttributes {
 #define cudaStreamDefault                   0x00
 #define cudaStreamNonBlocking               0x01
 
+#define cudaStreamLegacy                    ((cudaStream_t)0x1)
+#define cudaStreamPerThread                 ((cudaStream_t)0x2)
+
+#define cudaEventDefault                    0x00
+#define cudaEventBlockingSync               0x01
+#define cudaEventDisableTiming              0x02
+#define cudaEventInterprocess               0x04
+
+#define cudaEventRecordDefault              0x00
+#define cudaEventRecordExternal             0x01
+
+#define cudaEventWaitDefault                0x00
+#define cudaEventWaitExternal               0x01
+
+#define cudaDeviceScheduleAuto              0x00
+#define cudaDeviceScheduleSpin              0x01
+#define cudaDeviceScheduleYield             0x02
+#define cudaDeviceScheduleBlockingSync      0x04
+#define cudaDeviceBlockingSync              0x04
+
+#define cudaDeviceScheduleMask              0x07
+#define cudaDeviceMapHost                   0x08
+#define cudaDeviceLmemResizeToMax           0x10
+#define cudaDeviceSyncMemops                0x80
+#define cudaDeviceMask                      0xff
+
+#define cudaArrayDefault                    0x00
+#define cudaArrayLayered                    0x01
+#define cudaArraySurfaceLoadStore           0x02
+#define cudaArrayCubemap                    0x04
+#define cudaArrayTextureGather              0x08
+#define cudaArrayColorAttachment            0x20
+#define cudaArraySparse                     0x40
+#define cudaArrayDeferredMapping            0x80
+
+#define cudaIpcMemLazyEnablePeerAccess      0x01
+
+#define cudaMemAttachGlobal                 0x01
+#define cudaMemAttachHost                   0x02
+#define cudaMemAttachSingle                 0x04
+
+#define cudaOccupancyDefault                0x00
+#define cudaOccupancyDisableCachingOverride 0x01
+
+#define cudaCpuDeviceId                     ((int)-1)
+#define cudaInvalidDeviceId                 ((int)-2)
+#define cudaInitDeviceFlagsAreValid         0x01
+
 enum cudaDeviceAttr {
     cudaDevAttrMaxThreadsPerBlock             = 1,
     cudaDevAttrMaxBlockDimX                   = 2,
