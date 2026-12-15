@@ -56,6 +56,11 @@ class CUDART {
     using cudaEventElapsedTime_t = cudaError_t (*)(float*, cudaEvent_t, cudaEvent_t);
     using cudaStreamWaitEvent_t = cudaError_t (*)(cudaStream_t, cudaEvent_t, unsigned int);
     using cudaDeviceGetAttribute_t = cudaError_t (*)(int *value, enum cudaDeviceAttr attr, int device);
+    using cudaMemPoolCreate_t = cudaError_t (*)(cudaMemPool_t*, const cudaMemPoolProps*);
+    using cudaMemPoolDestroy_t = cudaError_t (*)(cudaMemPool_t);
+    using cudaMemPoolSetAttribute_t = cudaError_t (*)(cudaMemPool_t, enum cudaMemPoolAttr, void*);
+    using cudaMemPoolGetAttribute_t = cudaError_t (*)(cudaMemPool_t, enum cudaMemPoolAttr, void*);
+    using cudaMallocFromPoolAsync_t = cudaError_t (*)(void**, size_t, cudaMemPool_t, cudaStream_t);
 
     cudaGetDeviceCount_t cudaGetDeviceCount;
     cudaGetDevice_t cudaGetDevice;
@@ -88,6 +93,11 @@ class CUDART {
     cudaEventElapsedTime_t cudaEventElapsedTime;
     cudaStreamWaitEvent_t cudaStreamWaitEvent;
     cudaDeviceGetAttribute_t cudaDeviceGetAttribute;
+    cudaMemPoolCreate_t cudaMemPoolCreate;
+    cudaMemPoolDestroy_t cudaMemPoolDestroy;
+    cudaMemPoolSetAttribute_t cudaMemPoolSetAttribute;
+    cudaMemPoolGetAttribute_t cudaMemPoolGetAttribute;
+    cudaMallocFromPoolAsync_t cudaMallocFromPoolAsync;
 
     CUDART() {
 #if defined(__linux__) || defined(__APPLE__)
@@ -177,6 +187,11 @@ class CUDART {
             cudaEventElapsedTime = details::loadSymbol<cudaEventElapsedTime_t>(cudartHandle, "cudaEventElapsedTime");
             cudaStreamWaitEvent = details::loadSymbol<cudaStreamWaitEvent_t>(cudartHandle, "cudaStreamWaitEvent");
             cudaDeviceGetAttribute = details::loadSymbol<cudaDeviceGetAttribute_t>(cudartHandle, "cudaDeviceGetAttribute");
+            cudaMemPoolCreate = details::loadSymbol<cudaMemPoolCreate_t>(cudartHandle, "cudaMemPoolCreate");
+            cudaMemPoolDestroy = details::loadSymbol<cudaMemPoolDestroy_t>(cudartHandle, "cudaMemPoolDestroy");
+            cudaMemPoolSetAttribute = details::loadSymbol<cudaMemPoolSetAttribute_t>(cudartHandle, "cudaMemPoolSetAttribute");
+            cudaMemPoolGetAttribute = details::loadSymbol<cudaMemPoolGetAttribute_t>(cudartHandle, "cudaMemPoolGetAttribute");
+            cudaMallocFromPoolAsync = details::loadSymbol<cudaMallocFromPoolAsync_t>(cudartHandle, "cudaMallocFromPoolAsync");
         }
     }
 

@@ -525,6 +525,7 @@ enum cudaError {
 typedef enum cudaError cudaError_t;
 typedef struct CUstream_st* cudaStream_t;
 typedef struct CUevent_st* cudaEvent_t;
+typedef struct CUmemPoolHandle_st* cudaMemPool_t;
 
 enum cudaMemcpyKind {
     cudaMemcpyHostToHost = 0,
@@ -752,6 +753,58 @@ enum cudaDeviceAttr {
     cudaDevAttrReserved145                    = 145,
     cudaDevAttrOnlyPartialHostNativeAtomicSupported = 147,
     cudaDevAttrMax
+};
+
+enum cudaMemPoolAttr {
+    cudaMemPoolReuseFollowEventDependencies   = 0x1,
+    cudaMemPoolReuseAllowOpportunistic        = 0x2,
+    cudaMemPoolReuseAllowInternalDependencies = 0x3,
+    cudaMemPoolAttrReleaseThreshold           = 0x4,
+    cudaMemPoolAttrReservedMemCurrent         = 0x5,
+    cudaMemPoolAttrReservedMemHigh            = 0x6,
+    cudaMemPoolAttrUsedMemCurrent             = 0x7,
+    cudaMemPoolAttrUsedMemHigh                = 0x8
+};
+
+enum cudaMemLocationType {
+    cudaMemLocationTypeInvalid         = 0,
+    cudaMemLocationTypeNone            = 0,
+    cudaMemLocationTypeDevice          = 1,
+    cudaMemLocationTypeHost            = 2,
+    cudaMemLocationTypeHostNuma        = 3,
+    cudaMemLocationTypeHostNumaCurrent = 4
+};
+
+struct cudaMemLocation {
+    enum cudaMemLocationType type;
+    int id;
+};
+
+enum cudaMemAllocationType {
+    cudaMemAllocationTypeInvalid = 0x0,
+    cudaMemAllocationTypePinned  = 0x1,
+    cudaMemAllocationTypeManaged = 0x2,
+    cudaMemAllocationTypeMax     = 0x7FFFFFFF
+};
+
+enum cudaMemAllocationHandleType {
+    cudaMemHandleTypeNone                = 0x0,
+    cudaMemHandleTypePosixFileDescriptor = 0x1,
+    cudaMemHandleTypeWin32               = 0x2,
+    cudaMemHandleTypeWin32Kmt            = 0x4,
+    cudaMemHandleTypeFabric              = 0x8
+};
+
+// CUDA 11 has `unsigned char reserved[64]` in place of `maxSize`, `usage` and
+// `reserved[54]`, with the same size and layout
+struct cudaMemPoolProps {
+    enum cudaMemAllocationType       allocType;
+    enum cudaMemAllocationHandleType handleTypes;
+    struct cudaMemLocation           location;
+    void*                            win32SecurityAttributes;
+    size_t                           maxSize;
+    unsigned short                   usage;
+    unsigned char                    reserved[54];
 };
 
 // ========================================================================== //
